@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Leasing to the Stars — Elevator Pitch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #000; }
+  body { font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+  /* Slide container */
+  .slide {
+    width: 1280px; height: 720px;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  /* Navigation */
+  .nav-hint {
+    position: fixed; bottom: 12px; right: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; color: rgba(255,255,255,0.25);
+    z-index: 100; letter-spacing: 0.5px;
+  }
+  .slide-counter {
+    position: fixed; bottom: 12px; left: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; color: rgba(255,255,255,0.25);
+    z-index: 100;
+  }
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; z-index: 100;
+    background: linear-gradient(90deg, #00e5ff, #ff5252);
+    transition: width 0.4s ease;
+  }
+
+  /* ===================== SLIDE 1: TITLE ===================== */
+  .s1 {
+    background: #0a1120;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+  .s1::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(0,229,255,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(255,82,82,0.04) 0%, transparent 50%);
+  }
+  .s1 .accent-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, #00e5ff, #ff5252);
+    margin-bottom: 24px; position: relative;
+  }
+  .s1 .label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: #00e5ff; margin-bottom: 16px; position: relative;
+  }
+  .s1 h1 {
+    font-size: 54px; font-weight: 900; color: white; line-height: 1.1;
+    margin-bottom: 12px; position: relative;
+  }
+  .s1 h1 span { color: #00e5ff; }
+  .s1 .sub {
+    font-size: 18px; color: #64b5f6; max-width: 680px;
+    line-height: 1.6; position: relative; font-weight: 500;
+  }
+  .s1 .byline {
+    position: absolute; bottom: 40px;
+    font-size: 12px; color: #37474f; letter-spacing: 0.5px;
+  }
+
+  /* ===================== SLIDE 2: THE PROBLEM ===================== */
+  .s2 {
+    background: #0a1120;
+    flex-direction: row;
+    position: relative;
+  }
+  .s2-left {
+    width: 480px; padding: 56px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .s2-left .phase-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #00e5ff; margin-bottom: 16px;
+  }
+  .s2-left h2 {
+    font-size: 34px; font-weight: 900; color: white; line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .s2-left p {
+    font-size: 14px; color: #90a4ae; line-height: 1.75;
+  }
+  .s2-left p strong { color: white; font-weight: 700; }
+
+  .s2-right {
+    flex: 1; padding: 48px 48px 48px 24px;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .stat-card .sc-num {
+    font-size: 38px; font-weight: 900; color: white; min-width: 120px;
+  }
+  .stat-card .sc-num .sc-unit {
+    font-size: 16px; font-weight: 600; color: #546e7a;
+  }
+  .stat-card .sc-text {
+    font-size: 13px; color: #78909c; line-height: 1.5;
+  }
+  .stat-card .sc-text strong { color: #b0bec5; }
+  .stat-card.accent-cyan { border-left: 3px solid #00e5ff; }
+  .stat-card.accent-red { border-left: 3px solid #ff5252; }
+  .stat-card.accent-amber { border-left: 3px solid #ffab40; }
+
+  /* ===================== SLIDE 3: PIPELINE ===================== */
+  .s3 {
+    background: #0a1120;
+    flex-direction: column;
+    padding: 48px 56px;
+    position: relative;
+  }
+  .s3::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,82,82,0.03) 0%, transparent 60%);
+  }
+  .s3 .phase-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #ff5252; margin-bottom: 10px; position: relative;
+  }
+  .s3 h2 {
+    font-size: 32px; font-weight: 900; color: white; margin-bottom: 8px; position: relative;
+  }
+  .s3 .s3-sub {
+    font-size: 14px; color: #607d8b; margin-bottom: 36px; position: relative;
+    max-width: 700px; line-height: 1.6;
+  }
+
+  .pipeline-row {
+    display: flex; align-items: stretch; gap: 0;
+    margin-bottom: 40px; position: relative;
+  }
+  .pipe-box {
+    flex: 1;
+    background: rgba(255,82,82,0.04);
+    border: 1px solid rgba(255,82,82,0.12);
+    padding: 28px 20px;
+    text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .pipe-box:first-child { border-radius: 12px 0 0 12px; }
+  .pipe-box:last-child { border-radius: 0 12px 12px 0; }
+  .pipe-box .pipe-icon { font-size: 28px; margin-bottom: 8px; }
+  .pipe-box h4 {
+    font-size: 14px; font-weight: 800; color: white; margin-bottom: 4px;
+  }
+  .pipe-box p { font-size: 11px; color: #607d8b; line-height: 1.4; }
+  .pipe-box .pipe-cite { font-size: 9.5px; color: #455a64; margin-top: 4px; font-weight: 600; }
+  .pipe-chevron {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; flex-shrink: 0;
+    font-size: 20px; color: rgba(255,82,82,0.3);
+  }
+
+  .s3-bottom-text {
+    position: relative;
+    font-size: 15px; color: #90a4ae; line-height: 1.7;
+    max-width: 900px;
+    padding: 20px 24px;
+    background: rgba(255,171,64,0.04);
+    border: 1px solid rgba(255,171,64,0.12);
+    border-radius: 10px;
+  }
+  .s3-bottom-text strong { color: #ffab40; font-weight: 700; }
+
+  /* ===================== SLIDE 4: PRESSURE POINTS ===================== */
+  .s4 {
+    background: #0a1120;
+    flex-direction: column;
+    padding: 48px 56px;
+    position: relative;
+  }
+  .s4 .phase-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #ff5252; margin-bottom: 10px;
+  }
+  .s4 h2 {
+    font-size: 32px; font-weight: 900; color: white; margin-bottom: 28px;
+  }
+
+  .pp-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+  }
+  .pp-item {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 24px 28px;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .pp-item .pp-number {
+    position: absolute; top: 16px; right: 20px;
+    font-size: 42px; font-weight: 900; color: rgba(255,82,82,0.08);
+  }
+  .pp-item .pp-icon { font-size: 24px; margin-bottom: 10px; }
+  .pp-item h3 {
+    font-size: 16px; font-weight: 800; color: white; margin-bottom: 4px;
+  }
+  .pp-item .pp-cite {
+    font-size: 10px; font-weight: 600; color: #455a64; margin-bottom: 8px;
+  }
+  .pp-item p {
+    font-size: 12.5px; color: #78909c; line-height: 1.6;
+  }
+  .pp-item.i1 { border-left: 3px solid #00e5ff; }
+  .pp-item.i2 { border-left: 3px solid #ff5252; }
+  .pp-item.i3 { border-left: 3px solid #ffab40; }
+  .pp-item.i4 { border-left: 3px solid #ea80fc; }
+
+  /* ===================== SLIDE 5: CONCLUSION ===================== */
+  .s5 {
+    background: #0a1120;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+  .s5::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 40% 30%, rgba(0,229,255,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 70%, rgba(234,128,252,0.04) 0%, transparent 50%);
+  }
+  .s5 .phase-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #ffab40; margin-bottom: 16px; position: relative;
+  }
+  .s5 h2 {
+    font-size: 36px; font-weight: 900; color: white; line-height: 1.2;
+    margin-bottom: 24px; position: relative; max-width: 800px;
+  }
+  .s5 h2 span { color: #ffab40; }
+
+  .s5-points {
+    display: flex; gap: 24px; margin-bottom: 36px; position: relative;
+  }
+  .s5-point {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 24px 28px;
+    width: 260px;
+    text-align: left;
+  }
+  .s5-point h4 {
+    font-size: 13px; font-weight: 800; color: white; margin-bottom: 6px;
+  }
+  .s5-point p {
+    font-size: 11.5px; color: #78909c; line-height: 1.55;
+  }
+  .s5-point.c1 { border-top: 3px solid #00e5ff; }
+  .s5-point.c2 { border-top: 3px solid #ff5252; }
+  .s5-point.c3 { border-top: 3px solid #ffab40; }
+
+  .s5-cta {
+    position: relative;
+    font-size: 16px; color: #64b5f6; font-weight: 600;
+    line-height: 1.7; max-width: 650px;
+  }
+
+  .s5 .byline {
+    position: absolute; bottom: 36px;
+    font-size: 11px; color: #37474f; letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<div class="slide-counter" id="counter"></div>
+<div class="nav-hint">Arrow keys or click to navigate</div>
+
+<!-- ======== SLIDE 1: TITLE ======== -->
+<div class="slide s1 active" data-n="1">
+  <div class="accent-line"></div>
+  <div class="label">Space Law Seminar &middot; Elevator Pitch</div>
+  <h1>Leasing to the <span>Stars</span></h1>
+  <div class="sub">
+    How international space treaty obligations reshape<br>
+    commercial real estate lease provisions
+  </div>
+  <div class="byline">Natalie Baldacci &middot; Vanderbilt Law School 2026</div>
+</div>
+
+<!-- ======== SLIDE 2: THE PROBLEM ======== -->
+<div class="slide s2" data-n="2">
+  <div class="s2-left">
+    <div class="phase-tag">The Problem</div>
+    <h2>The space economy needs real estate. The leases aren't ready.</h2>
+    <p>
+      Space companies are leasing <strong>millions of square feet</strong> of industrial, manufacturing, and spaceport facilities across the United States. But the standard lease templates they're signing were never designed for <strong>rocket factories, satellite clean rooms, or launch pads</strong>.
+    </p>
+  </div>
+  <div class="s2-right">
+    <div class="stat-card accent-cyan">
+      <div class="sc-num">$613B</div>
+      <div class="sc-text"><strong>Global space economy in 2024</strong><br>Projected to exceed $1 trillion by 2032<br><span style="font-size:10px;color:#455a64;">Source: Space Foundation, Space Report 2025 Q2</span></div>
+    </div>
+    <div class="stat-card accent-red">
+      <div class="sc-num">4.5M <span class="sc-unit">sq ft</span></div>
+      <div class="sc-text"><strong>Documented lease transactions</strong><br>14 major deals across 10 states — from 17K SF offices to 1.1M SF factories</div>
+    </div>
+    <div class="stat-card accent-amber">
+      <div class="sc-num">0</div>
+      <div class="sc-text"><strong>Published practice guides</strong><br>No bar journal article, CLE, or form lease addresses the space-regulatory overlay on commercial leasing</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SLIDE 3: PIPELINE ======== -->
+<div class="slide s3" data-n="3">
+  <div class="phase-tag">The Analytical Framework</div>
+  <h2>The Treaty-to-Lease Pipeline</h2>
+  <div class="s3-sub">International law obligations don't stop at the launchpad — they cascade down into private lease clauses.</div>
+
+  <div class="pipeline-row">
+    <div class="pipe-box">
+      <div class="pipe-icon">&#127758;</div>
+      <h4>International Treaty</h4>
+      <p>Outer Space Treaty, Article VI</p>
+      <div class="pipe-cite">"Authorize and continuously supervise"</div>
+    </div>
+    <div class="pipe-chevron">&#9654;</div>
+    <div class="pipe-box">
+      <div class="pipe-icon">&#127963;</div>
+      <h4>Federal Licensing</h4>
+      <p>FAA, FCC, NOAA issue operating licenses</p>
+      <div class="pipe-cite">14 C.F.R. Part 450</div>
+    </div>
+    <div class="pipe-chevron">&#9654;</div>
+    <div class="pipe-box">
+      <div class="pipe-icon">&#128220;</div>
+      <h4>Regulatory Mandates</h4>
+      <p>ITAR, CFIUS, EPA, FAR/DFARS</p>
+      <div class="pipe-cite">Facility-level compliance obligations</div>
+    </div>
+    <div class="pipe-chevron">&#9654;</div>
+    <div class="pipe-box">
+      <div class="pipe-icon">&#128221;</div>
+      <h4>Lease Provisions</h4>
+      <p>Access, hazmat, security, cyber</p>
+      <div class="pipe-cite">Clauses standard forms don't contain</div>
+    </div>
+  </div>
+
+  <div class="s3-bottom-text">
+    <strong>Key insight:</strong> Regulatory obligations originating in public international law end up reshaping private real estate transactions — but neither landlord-side nor tenant-side counsel has a roadmap for drafting these provisions.
+  </div>
+</div>
+
+<!-- ======== SLIDE 4: PRESSURE POINTS ======== -->
+<div class="slide s4" data-n="4">
+  <div class="phase-tag">Where Standard Leases Fail</div>
+  <h2>Four Regulatory Pressure Points</h2>
+
+  <div class="pp-row">
+    <div class="pp-item i1">
+      <div class="pp-number">1</div>
+      <div class="pp-icon">&#128274;</div>
+      <h3>ITAR Access Control</h3>
+      <div class="pp-cite">22 C.F.R. &sect;&sect; 120.50, 120.62, 125.2</div>
+      <p>Only U.S. persons may access ITAR-controlled spaces. This transforms landlord entry rights, maintenance staffing, visitor management — and even landlord ownership structure.</p>
+    </div>
+    <div class="pp-item i2">
+      <div class="pp-number">2</div>
+      <div class="pp-icon">&#9888;</div>
+      <h3>Hazardous Materials</h3>
+      <div class="pp-cite">40 C.F.R. &sect; 112 &mdash; SPCC Plans</div>
+      <p>Hypergolic fuels, cryogenic propellants, and solid propellants require specialized environmental provisions that standard indemnity clauses don't cover.</p>
+    </div>
+    <div class="pp-item i3">
+      <div class="pp-number">3</div>
+      <div class="pp-icon">&#128196;</div>
+      <h3>Gov. Contract Flow-Downs</h3>
+      <div class="pp-cite">48 C.F.R. &sect; 52.204-21 &mdash; NIST SP 800-171</div>
+      <p>FAR/DFARS cybersecurity and safeguarding obligations can extend to landlords providing building systems — HVAC, access control, network infrastructure.</p>
+    </div>
+    <div class="pp-item i4">
+      <div class="pp-number">4</div>
+      <div class="pp-icon">&#128202;</div>
+      <h3>Foreign Ownership Review</h3>
+      <div class="pp-cite">CFIUS / FIRRMA &mdash; 31 C.F.R. Part 802</div>
+      <p>Foreign-owned landlords near spaceports or military installations trigger CFIUS real estate review — a risk invisible in standard due diligence.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SLIDE 5: CONCLUSION ======== -->
+<div class="slide s5" data-n="5">
+  <div class="phase-tag">The Opportunity</div>
+  <h2>There is far more <span>law of space</span><br>to be made than is already on the books.</h2>
+
+  <div class="s5-points">
+    <div class="s5-point c1">
+      <h4>For Practitioners</h4>
+      <p>A new practice area at the intersection of real estate, export control, environmental, and government contracts law — with no existing playbook.</p>
+    </div>
+    <div class="s5-point c2">
+      <h4>For Landlords &amp; Tenants</h4>
+      <p>Unmanaged regulatory risk in every space-industry lease signed on a standard form. Liability exposure from ITAR violations alone can be severe.</p>
+    </div>
+    <div class="s5-point c3">
+      <h4>For the Industry</h4>
+      <p>As the space economy scales toward $1 trillion, the terrestrial legal infrastructure must scale with it — starting with the lease.</p>
+    </div>
+  </div>
+
+  <div class="s5-cta">
+    The lease is where space law meets the ground.
+  </div>
+  <div class="byline">Natalie Baldacci &middot; Vanderbilt Law School 2026 &middot; Space Law Seminar</div>
+</div>
+
+<script>
+var current = 1, total = 5;
+var counter = document.getElementById('counter');
+var progress = document.getElementById('progress');
+
+function show(n) {
+  if (n < 1 || n > total) return;
+  document.querySelector('.slide.active').classList.remove('active');
+  document.querySelector('.slide[data-n="' + n + '"]').classList.add('active');
+  current = n;
+  counter.textContent = n + ' / ' + total;
+  progress.style.width = (n / total * 100) + '%';
+}
+show(1);
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); show(current + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(current - 1); }
+});
+document.addEventListener('click', function(e) {
+  if (e.clientX > window.innerWidth / 2) show(current + 1);
+  else show(current - 1);
+});
+</script>
+
+</body>
+</html>

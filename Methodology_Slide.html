@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Methodology Slide — Leasing to the Stars</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #0a1120;
+    color: #e0e0e0;
+    width: 1280px; height: 720px;
+    position: relative;
+  }
+
+  /* Subtle background glow */
+  body::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(0,229,255,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255,82,82,0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Title area */
+  .title-area {
+    position: absolute; top: 28px; left: 48px; right: 48px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .title-area h1 {
+    font-size: 26px; font-weight: 900; color: white; line-height: 1.15;
+  }
+  .title-area h1 span { color: #00e5ff; }
+  .title-area .label {
+    font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #00e5ff; margin-bottom: 4px;
+  }
+  .title-area .byline {
+    font-size: 10px; color: #546e7a; text-align: right;
+  }
+
+  /* Divider line */
+  .divider {
+    position: absolute; top: 84px; left: 48px; right: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, #00e5ff 0%, #0288d1 30%, #ff5252 65%, #ea80fc 100%);
+    opacity: 0.3;
+  }
+
+  /* Main content grid: 3 columns */
+  .main {
+    position: absolute; top: 98px; left: 48px; right: 48px; bottom: 40px;
+    display: grid;
+    grid-template-columns: 240px 1fr 240px;
+    gap: 24px;
+  }
+
+  /* Left column: Data Sources */
+  .col-left { display: flex; flex-direction: column; gap: 6px; }
+  .col-header {
+    font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 4px; padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .col-left .col-header { color: #00e5ff; }
+
+  .src-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 6px 8px;
+    background: rgba(0,229,255,0.03);
+    border: 1px solid rgba(0,229,255,0.08);
+    border-radius: 6px;
+  }
+  .src-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .src-item h4 { font-size: 11px; font-weight: 700; color: white; line-height: 1.2; }
+  .src-item p { font-size: 9px; color: #607d8b; line-height: 1.35; margin-top: 1px; }
+
+  /* Center column: Pipeline + Pressure Points */
+  .col-center { display: flex; flex-direction: column; gap: 12px; }
+  .col-center .col-header { color: #ff5252; }
+
+  /* Pipeline flow */
+  .pipeline {
+    display: flex; align-items: stretch; gap: 0;
+  }
+  .pipe-step {
+    flex: 1;
+    background: rgba(255,82,82,0.05);
+    border: 1px solid rgba(255,82,82,0.15);
+    padding: 10px 8px;
+    text-align: center;
+    position: relative;
+  }
+  .pipe-step:first-child { border-radius: 8px 0 0 8px; }
+  .pipe-step:last-child { border-radius: 0 8px 8px 0; }
+  .pipe-step h5 {
+    font-size: 9px; font-weight: 800; color: #ff8a80;
+    text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px;
+  }
+  .pipe-step p { font-size: 9px; color: #78909c; line-height: 1.3; }
+  .pipe-arrow {
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,82,82,0.3); font-size: 14px; width: 20px; flex-shrink: 0;
+  }
+
+  /* 4 pressure point cards */
+  .pp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+  .pp-card {
+    background: rgba(255,82,82,0.03);
+    border: 1px solid rgba(255,82,82,0.1);
+    border-radius: 8px;
+    padding: 10px 12px;
+    position: relative;
+  }
+  .pp-card .pp-num {
+    position: absolute; top: 6px; right: 10px;
+    font-size: 22px; font-weight: 900; color: rgba(255,82,82,0.1);
+  }
+  .pp-card h4 { font-size: 11px; font-weight: 700; color: #ff8a80; margin-bottom: 2px; }
+  .pp-card .pp-cite { font-size: 8.5px; color: #455a64; font-weight: 600; margin-bottom: 4px; }
+  .pp-card p { font-size: 9.5px; color: #78909c; line-height: 1.4; }
+
+  /* Center label */
+  .section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #546e7a; margin-top: 2px;
+  }
+
+  /* Right column: Regulatory Stack + Outputs */
+  .col-right { display: flex; flex-direction: column; gap: 6px; }
+  .col-right .col-header { color: #64b5f6; }
+
+  .reg-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 5px 8px;
+    background: rgba(100,181,246,0.03);
+    border: 1px solid rgba(100,181,246,0.08);
+    border-radius: 6px;
+  }
+  .reg-item h4 { font-size: 10px; font-weight: 700; color: white; line-height: 1.2; }
+  .reg-item p { font-size: 8.5px; color: #607d8b; line-height: 1.3; margin-top: 1px; }
+
+  /* Gap finding */
+  .gap-box {
+    margin-top: auto;
+    background: rgba(255,171,64,0.06);
+    border: 1px solid rgba(255,171,64,0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .gap-box h4 {
+    font-size: 10px; font-weight: 800; color: #ffab40;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;
+  }
+  .gap-box p { font-size: 9.5px; color: #90a4ae; line-height: 1.5; }
+
+  /* Bottom stats strip */
+  .stats-strip {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; height: 36px;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .stats-strip .ss-item {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    font-size: 10px;
+  }
+  .stats-strip .ss-item:last-child { border-right: none; }
+  .ss-num { font-weight: 900; color: white; font-size: 13px; }
+  .ss-label { color: #455a64; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.8px; }
+</style>
+</head>
+<body>
+
+<!-- Title -->
+<div class="title-area">
+  <div>
+    <div class="label">Research Methodology</div>
+    <h1>Leasing to the <span>Stars</span></h1>
+  </div>
+  <div class="byline">Natalie Baldacci<br>Vanderbilt Law School 2026</div>
+</div>
+<div class="divider"></div>
+
+<!-- 3-column layout -->
+<div class="main">
+
+  <!-- LEFT: Data Sources -->
+  <div class="col-left">
+    <div class="col-header">Data Sources</div>
+    <div class="src-item">
+      <div class="src-icon">&#128269;</div>
+      <div><h4>SEC EDGAR</h4><p>10-K/10-Q lease exhibits from public space companies</p></div>
+    </div>
+    <div class="src-item">
+      <div class="src-icon">&#9878;</div>
+      <div><h4>Westlaw</h4><p>Lease abstracts for non-public filings</p></div>
+    </div>
+    <div class="src-item">
+      <div class="src-icon">&#127963;</div>
+      <div><h4>County Recorder</h4><p>Memoranda of lease from land records</p></div>
+    </div>
+    <div class="src-item">
+      <div class="src-icon">&#128640;</div>
+      <div><h4>FAA / AST</h4><p>Licensed spaceport data (March 2025)</p></div>
+    </div>
+    <div class="src-item">
+      <div class="src-icon">&#128240;</div>
+      <div><h4>Industry Press</h4><p>SpaceNews, GeekWire, Long Beach Post</p></div>
+    </div>
+    <div class="src-item">
+      <div class="src-icon">&#128200;</div>
+      <div><h4>Space Foundation / NAIOP</h4><p>Market data &amp; CRE trade reports</p></div>
+    </div>
+  </div>
+
+  <!-- CENTER: Pipeline + Pressure Points -->
+  <div class="col-center">
+    <div class="col-header">Treaty-to-Lease Pipeline</div>
+
+    <div class="pipeline">
+      <div class="pipe-step">
+        <h5>Treaty</h5>
+        <p>OST Art. VI<br>"authorize &amp; supervise"</p>
+      </div>
+      <div class="pipe-arrow">&#9654;</div>
+      <div class="pipe-step">
+        <h5>Federal License</h5>
+        <p>FAA, FCC, NOAA<br>licensing regimes</p>
+      </div>
+      <div class="pipe-arrow">&#9654;</div>
+      <div class="pipe-step">
+        <h5>Regulation</h5>
+        <p>ITAR, CFIUS, EPA<br>compliance mandates</p>
+      </div>
+      <div class="pipe-arrow">&#9654;</div>
+      <div class="pipe-step">
+        <h5>Lease Clause</h5>
+        <p>Access, hazmat, cyber<br>flow-down provisions</p>
+      </div>
+    </div>
+
+    <div class="section-label">Four Regulatory Pressure Points</div>
+
+    <div class="pp-grid">
+      <div class="pp-card">
+        <div class="pp-num">1</div>
+        <h4>ITAR Access Control</h4>
+        <div class="pp-cite">22 C.F.R. &sect;&sect; 120.50, 120.62</div>
+        <p>U.S.-person restrictions reshape landlord entry, maintenance staffing, and visitor protocols.</p>
+      </div>
+      <div class="pp-card">
+        <div class="pp-num">2</div>
+        <h4>Hazardous Materials</h4>
+        <div class="pp-cite">40 C.F.R. &sect; 112 (SPCC Plans)</div>
+        <p>Hypergolic fuels and cryogenics require provisions beyond standard environmental indemnities.</p>
+      </div>
+      <div class="pp-card">
+        <div class="pp-num">3</div>
+        <h4>Gov. Contract Flow-Downs</h4>
+        <div class="pp-cite">48 C.F.R. &sect; 52.204-21; NIST 800-171</div>
+        <p>FAR/DFARS cybersecurity obligations may extend to landlords providing building services.</p>
+      </div>
+      <div class="pp-card">
+        <div class="pp-num">4</div>
+        <h4>Technology Control Plans</h4>
+        <div class="pp-cite">22 C.F.R. &sect; 125.2</div>
+        <p>Five-year recordkeeping, deemed export rules, and access protocols wired into leases.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Regulatory Stack + Gap -->
+  <div class="col-right">
+    <div class="col-header">Regulatory Stack</div>
+    <div class="reg-item">
+      <div><h4>Outer Space Treaty, Art. VI</h4><p>18 U.S.T. 2410 &mdash; supervise obligation</p></div>
+    </div>
+    <div class="reg-item">
+      <div><h4>FAA 14 C.F.R. Part 450</h4><p>Launch/reentry licensing (2026 deadline)</p></div>
+    </div>
+    <div class="reg-item">
+      <div><h4>ITAR &mdash; 22 C.F.R. 120&ndash;130</h4><p>Export control &amp; deemed exports</p></div>
+    </div>
+    <div class="reg-item">
+      <div><h4>CFIUS / FIRRMA</h4><p>Foreign investment &amp; real estate review</p></div>
+    </div>
+    <div class="reg-item">
+      <div><h4>EPA / SPCC</h4><p>Propellant storage &amp; hazmat handling</p></div>
+    </div>
+    <div class="reg-item">
+      <div><h4>FAR / DFARS</h4><p>Gov. contract cyber flow-downs</p></div>
+    </div>
+
+    <div class="gap-box">
+      <h4>&#9888; Gap Identified</h4>
+      <p>No published practice guide maps the pipeline from space-industry licensing to commercial lease provisions &mdash; creating unmanaged risk and an emerging practice area.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom stats -->
+<div class="stats-strip">
+  <div class="ss-item"><span class="ss-num">14</span><span class="ss-label">Transactions</span></div>
+  <div class="ss-item"><span class="ss-num">4.5M</span><span class="ss-label">Sq Ft</span></div>
+  <div class="ss-item"><span class="ss-num">6</span><span class="ss-label">SEC Exhibits</span></div>
+  <div class="ss-item"><span class="ss-num">20</span><span class="ss-label">Spaceports</span></div>
+  <div class="ss-item"><span class="ss-num">10</span><span class="ss-label">States</span></div>
+  <div class="ss-item"><span class="ss-num">$613B</span><span class="ss-label">Space Economy</span></div>
+</div>
+
+</body>
+</html>
